@@ -1,0 +1,187 @@
+/* ============================================================
+   navbar.css
+   Controls: Navbar.jsx / TopNav.jsx
+
+   JSX class usage:
+     <nav className="topnav">
+       <div className="topnav-brand">
+         <span className="topnav-logo-icon">…svg…</span>
+         <span className="topnav-brand-name">RecruitFlow</span>
+       </div>
+       <div className="topnav-links">
+         <a className="topnav-link">Browse Jobs</a>
+         <a className="topnav-link active">My Applications</a>
+       </div>
+       <div className="topnav-right">
+         <div className="topnav-avatar">J</div>
+         <span className="topnav-user">jane@example.com</span>
+         <button className="topnav-logout-btn">Logout</button>
+       </div>
+     </nav>
+   ============================================================ */
+
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-6);
+  height: 60px;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── Brand ────────────────────────────────────────────────── */
+.topnav-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.topnav-logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--accent);
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 8px rgba(99,102,241,0.35);
+  flex-shrink: 0;
+}
+
+.topnav-logo-icon svg {
+  width: 16px;
+  height: 16px;
+  color: #fff;
+}
+
+.topnav-brand-name {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+
+/* ── Centre nav links ─────────────────────────────────────── */
+.topnav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.topnav-link {
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--transition), background var(--transition);
+  white-space: nowrap;
+}
+
+.topnav-link:hover {
+  color: var(--text-primary);
+  background: var(--bg-card);
+}
+
+.topnav-link.active {
+  color: var(--text-primary);
+  background: var(--bg-card);
+}
+
+/* ── Right slot ───────────────────────────────────────────── */
+.topnav-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.topnav-user {
+  font-size: 12px;
+  color: var(--text-muted);
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topnav-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent-muted);
+  border: 1px solid rgba(99,102,241,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-light);
+  flex-shrink: 0;
+  text-transform: uppercase;
+  cursor: default;
+  user-select: none;
+}
+
+.topnav-logout-btn {
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.topnav-logout-btn:hover {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+/* ── Mobile: hide user email on small screens ─────────────── */
+@media (max-width: 640px) {
+  .topnav-user  { display: none; }
+  .topnav-links { gap: 0; }
+  .topnav-link  { padding: 6px 10px; font-size: 12px; }
+}
+
+@media (max-width: 480px) {
+  .topnav { padding: 0 var(--space-4); }
+  .topnav-brand-name { display: none; }
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: #1f2a3c;
+  color: white;
+}
+
+.navbar-center {
+  display: flex;
+  gap: 30px;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}

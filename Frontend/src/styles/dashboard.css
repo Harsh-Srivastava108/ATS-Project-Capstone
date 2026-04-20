@@ -1,0 +1,247 @@
+/* ============================================================
+   dashboard.css
+   Controls: Dashboard.jsx
+
+   JSX class map:
+     <div className="dashboard-page">
+       <div className="dashboard-header">
+         <div>
+           <h1 className="dashboard-greeting">Good morning, Jane 👋</h1>
+           <p className="dashboard-sub">Here's your hiring activity</p>
+         </div>
+         <button className="btn btn-primary">Browse Jobs</button>
+       </div>
+
+       <StatsCards />    ← reuses stats-grid from applications.css
+
+       <div className="dashboard-grid">
+         <div className="dashboard-panel">
+           <div className="panel-head">
+             <h2>Recent Applications</h2>
+             <a className="panel-view-all">View all</a>
+           </div>
+           <ApplicationTable />  ← recent rows only
+         </div>
+
+         <div className="dashboard-panel">
+           <div className="panel-head"><h2>Recommended Jobs</h2></div>
+           <div className="rec-jobs-list"> … </div>
+         </div>
+       </div>
+     </div>
+   ============================================================ */
+
+/* ── Page shell ───────────────────────────────────────────── */
+.dashboard-page {
+  min-height: calc(100vh - 60px);
+  background: var(--bg-base);
+  padding: var(--space-8) var(--space-6);
+  max-width: 1200px;
+  margin: 0 auto;
+  animation: pageIn 0.3s ease-out;
+}
+
+/* ── Dashboard header ─────────────────────────────────────── */
+.dashboard-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.dashboard-greeting {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.4px;
+}
+
+.dashboard-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ── Main two-column grid ─────────────────────────────────── */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+}
+
+/* ── Panel (shared card wrapper) ─────────────────────────── */
+.dashboard-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-head h2 {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.panel-view-all {
+  font-size: 12px;
+  color: var(--accent-light);
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.panel-view-all:hover { color: var(--text-accent); }
+
+/* ── Recommended jobs list ────────────────────────────────── */
+.rec-jobs-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.rec-job-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background var(--transition);
+  text-decoration: none;
+}
+
+.rec-job-item:last-child { border-bottom: none; }
+
+.rec-job-item:hover { background: rgba(255,255,255,0.03); }
+
+.rec-job-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--bg-card-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rec-job-icon svg {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+}
+
+.rec-job-info { flex: 1; min-width: 0; }
+
+.rec-job-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+
+.rec-job-item:hover .rec-job-title { color: var(--accent-light); }
+
+.rec-job-company {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.rec-job-arrow {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: color var(--transition), transform var(--transition);
+}
+
+.rec-job-item:hover .rec-job-arrow {
+  color: var(--accent-light);
+  transform: translateX(2px);
+}
+
+/* ── Activity / quick stats row ──────────────────────────── */
+.dashboard-activity {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.activity-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.activity-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.activity-icon-accent  { background: var(--accent-muted); }
+.activity-icon-success { background: var(--success-bg); }
+.activity-icon-warning { background: var(--warning-bg); }
+
+.activity-icon svg { width: 18px; height: 18px; }
+.activity-icon-accent  svg { color: var(--accent-light); }
+.activity-icon-success svg { color: var(--success); }
+.activity-icon-warning svg { color: var(--warning); }
+
+.activity-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+.activity-value {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+  line-height: 1.1;
+  margin-top: 2px;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .dashboard-page  { padding: var(--space-6) var(--space-4); }
+  .dashboard-activity { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 480px) {
+  .dashboard-greeting { font-size: 20px; }
+  .dashboard-activity { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,59 @@
+/* ============================================================
+   JobCard.css
+   Standalone import in JobCard.jsx.
+   All core styles live in jobs.css.
+   This file holds ONLY card-specific overrides / animation
+   so JobCard.jsx stays self-contained when imported anywhere.
+   ============================================================ */
+
+/* Card entrance animation — staggered via inline style delay */
+@keyframes cardFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.job-card {
+  animation: cardFadeUp 0.3s ease-out both;
+}
+
+/* Deadline chip (shown inside the card when a deadline exists) */
+.job-deadline-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  border-radius: var(--radius-full);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--warning);
+  margin-left: auto;
+}
+
+.job-deadline-chip svg {
+  width: 10px;
+  height: 10px;
+}
+
+/* Success overlay — shown after Apply is clicked */
+.job-apply-success {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  border-radius: var(--radius-md);
+  color: var(--success);
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: var(--space-3);
+  animation: cardFadeUp 0.25s ease-out;
+}
+
+.job-apply-success svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}

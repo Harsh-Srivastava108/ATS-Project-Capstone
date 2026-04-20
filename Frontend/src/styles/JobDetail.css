@@ -1,0 +1,360 @@
+/* ============================================================
+   jobdetail.css
+   Controls: JobDetail.jsx
+   Place in: src/styles/jobdetail.css
+   ============================================================ */
+
+/* ── Page wrapper ─────────────────────────────────────────── */
+.jobdetail-page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 32px 24px 60px;
+    animation: pageIn 0.3s ease-out;
+}
+
+/* ── Back button ──────────────────────────────────────────── */
+.jobdetail-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted, #64748b);
+    font-family: var(--font-body, system-ui);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0;
+    margin-bottom: 24px;
+    transition: color 0.15s;
+}
+
+.jobdetail-back-btn:hover {
+    color: var(--text-secondary, #94a3b8);
+}
+
+.jobdetail-back-btn svg {
+    transition: transform 0.15s;
+}
+
+.jobdetail-back-btn:hover svg {
+    transform: translateX(-2px);
+}
+
+/* ── Header card ──────────────────────────────────────────── */
+.jobdetail-header-card {
+    background: var(--bg-card, #1e293b);
+    border: 1px solid var(--border, #334155);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 12px;
+}
+
+.jobdetail-header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.jobdetail-header-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.jobdetail-badge {
+    margin-bottom: 10px;
+}
+
+.jobdetail-title {
+    font-family: var(--font-heading, system-ui);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary, #f8fafc);
+    letter-spacing: -0.4px;
+    line-height: 1.2;
+    margin: 0 0 6px;
+}
+
+.jobdetail-company {
+    font-size: 15px;
+    font-weight: 600;
+    color: #818cf8;
+    margin: 0;
+}
+
+.jobdetail-company-icon {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    background: var(--bg-card-raised, #243247);
+    border: 1px solid var(--border, #334155);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #818cf8;
+}
+
+/* ── Meta row ─────────────────────────────────────────────── */
+.jobdetail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border, #334155);
+}
+
+.jobdetail-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-muted, #64748b);
+}
+
+.jobdetail-meta-item svg {
+    flex-shrink: 0;
+    color: var(--text-muted, #64748b);
+}
+
+/* ── Section cards ────────────────────────────────────────── */
+.jobdetail-section-card {
+    background: var(--bg-card, #1e293b);
+    border: 1px solid var(--border, #334155);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 12px;
+}
+
+.jobdetail-section-title {
+    font-family: var(--font-heading, system-ui);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-secondary, #94a3b8);
+    margin: 0 0 14px;
+}
+
+.jobdetail-section-body {
+    font-size: 14px;
+    color: var(--text-secondary, #94a3b8);
+    line-height: 1.8;
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+/* ── Requirements ─────────────────────────────────────────── */
+.jobdetail-requirements {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.jobdetail-req-line {
+    font-size: 14px;
+    color: var(--text-secondary, #94a3b8);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ── Error banner ─────────────────────────────────────────── */
+.jobdetail-error-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: rgba(244, 63, 94, 0.1);
+    border: 1px solid rgba(136, 19, 55, 0.5);
+    border-radius: 12px;
+    color: #f43f5e;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+/* ── Apply button ─────────────────────────────────────────── */
+.jobdetail-apply-btn {
+    width: 100%;
+    padding: 15px;
+    background: #6366f1;
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    font-family: var(--font-body, system-ui);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 4px;
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+}
+
+.jobdetail-apply-btn:hover:not(:disabled) {
+    background: #4f46e5;
+    box-shadow: 0 6px 24px rgba(99, 102, 241, 0.45);
+    transform: translateY(-1px);
+}
+
+.jobdetail-apply-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ── Spinner inside button ────────────────────────────────── */
+.jobdetail-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    flex-shrink: 0;
+}
+
+/* ── Success banner ───────────────────────────────────────── */
+.jobdetail-success-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(6, 95, 70, 0.5);
+    border-radius: 14px;
+    margin-top: 4px;
+    animation: pageIn 0.25s ease-out;
+}
+
+.jobdetail-success-icon {
+    width: 42px;
+    height: 42px;
+    background: rgba(16, 185, 129, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #10b981;
+}
+
+.jobdetail-success-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #34d399;
+    margin: 0 0 3px;
+}
+
+.jobdetail-success-sub {
+    font-size: 12px;
+    color: rgba(52, 211, 153, 0.6);
+    margin: 0;
+}
+
+.jobdetail-view-apps-btn {
+    margin-left: auto;
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    color: #818cf8;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.15s;
+    white-space: nowrap;
+}
+
+.jobdetail-view-apps-btn:hover {
+    color: #a5b4fc;
+}
+
+/* ── Not found state ──────────────────────────────────────── */
+.jobdetail-not-found {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.not-found-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--bg-card, #1e293b);
+    border: 1px solid var(--border, #334155);
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    color: var(--text-muted, #64748b);
+}
+
+.jobdetail-not-found h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-secondary, #94a3b8);
+    margin-bottom: 6px;
+}
+
+.jobdetail-not-found p {
+    font-size: 13px;
+    color: var(--text-muted, #64748b);
+    margin-bottom: 20px;
+}
+
+/* ── Skeleton ─────────────────────────────────────────────── */
+.jobdetail-skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.skel-back  { height: 18px; width: 130px; }
+.skel-header { height: 160px; border-radius: 16px; }
+.skel-body  { height: 200px; border-radius: 16px; }
+
+/* ── Badge color overrides (extend global badge) ──────────── */
+.badge-emerald {
+    background: rgba(16, 185, 129, 0.12);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.badge-sky {
+    background: rgba(14, 165, 233, 0.12);
+    color: #38bdf8;
+    border: 1px solid rgba(14, 165, 233, 0.3);
+}
+
+.badge-amber {
+    background: rgba(245, 158, 11, 0.12);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.badge-violet {
+    background: rgba(139, 92, 246, 0.12);
+    color: #a78bfa;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.badge-orange {
+    background: rgba(249, 115, 22, 0.12);
+    color: #fb923c;
+    border: 1px solid rgba(249, 115, 22, 0.3);
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 600px) {
+    .jobdetail-page        { padding: 20px 16px 40px; }
+    .jobdetail-title       { font-size: 20px; }
+    .jobdetail-header-card { padding: 20px; }
+    .jobdetail-section-card{ padding: 18px 20px; }
+    .jobdetail-company-icon{ width: 44px; height: 44px; }
+    .jobdetail-meta        { gap: 12px; }
+    .jobdetail-success-banner { flex-wrap: wrap; }
+    .jobdetail-view-apps-btn  { margin-left: 0; }
+}

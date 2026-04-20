@@ -1,0 +1,392 @@
+/* ============================================================
+   applications.css
+   Controls: MyApplications.jsx, StatsCards.jsx, ApplicationTable.jsx
+
+   JSX class map:
+   ─ MyApplications.jsx
+       <div className="applications-page">
+         <div className="applications-header">…</div>
+         <StatsCards />
+         <div className="applications-section">
+           <div className="applications-section-head">…</div>
+           <ApplicationTable />        ← table variant
+           OR
+           <div className="app-cards-list"> <AppCard /> … </div>  ← card variant
+         </div>
+       </div>
+
+   ─ StatsCards.jsx
+       <div className="stats-grid">
+         <div className="stat-card stat-card-accent">
+           <p className="stat-label">Total Applied</p>
+           <p className="stat-value">12</p>
+         </div>
+         <div className="stat-card stat-card-warning">…Pending…</div>
+         <div className="stat-card stat-card-success">…Shortlisted…</div>
+         <div className="stat-card stat-card-danger">…Rejected…</div>
+       </div>
+
+   ─ ApplicationTable.jsx
+       <div className="app-table-wrap">
+         <table className="app-table">
+           <thead><tr>…<th>…</th>…</tr></thead>
+           <tbody>
+             <tr className="app-table-row">
+               <td className="app-table-company">…</td>
+               <td className="app-table-title">…</td>
+               <td><span className="badge badge-warning">Pending</span></td>
+               <td className="app-table-date">…</td>
+               <td><button className="app-withdraw-btn">Withdraw</button></td>
+             </tr>
+           </tbody>
+         </table>
+       </div>
+
+   ─ App card variant (mobile / alternative layout)
+       <div className="app-card">
+         <div className="app-card-icon">…svg…</div>
+         <div className="app-card-body">
+           <p className="app-card-title">…</p>
+           <p className="app-card-sub">…company · location…</p>
+         </div>
+         <span className="badge badge-violet">Shortlisted</span>
+         <span className="app-card-date">Apr 2</span>
+         <button className="app-withdraw-btn">Withdraw</button>
+       </div>
+   ============================================================ */
+
+/* ── Page shell ───────────────────────────────────────────── */
+.applications-page {
+  min-height: calc(100vh - 60px);
+  background: var(--bg-base);
+  padding: var(--space-8) var(--space-6);
+  max-width: 1200px;
+  margin: 0 auto;
+  animation: pageIn 0.3s ease-out;
+}
+
+/* ── Page header ──────────────────────────────────────────── */
+.applications-header {
+  margin-bottom: var(--space-6);
+}
+
+.applications-header h1 {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.4px;
+}
+
+.applications-header p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ── Stats grid ───────────────────────────────────────────── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+/* ── Stat card ────────────────────────────────────────────── */
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-2);
+}
+
+.stat-value {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+/* Color variants */
+.stat-card-accent  .stat-value { color: var(--accent-light); }
+.stat-card-warning .stat-value { color: var(--warning); }
+.stat-card-success .stat-value { color: var(--success); }
+.stat-card-danger  .stat-value { color: var(--danger); }
+
+/* Subtle left accent bar */
+.stat-card-accent  { border-left: 3px solid var(--accent); }
+.stat-card-warning { border-left: 3px solid var(--warning); }
+.stat-card-success { border-left: 3px solid var(--success); }
+.stat-card-danger  { border-left: 3px solid var(--danger); }
+
+/* ── Section wrapper ──────────────────────────────────────── */
+.applications-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.applications-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--border);
+}
+
+.applications-section-head h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+}
+
+.applications-section-head p {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ── Table ────────────────────────────────────────────────── */
+.app-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.app-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.app-table thead tr {
+  border-bottom: 1px solid var(--border);
+}
+
+.app-table th {
+  padding: var(--space-3) var(--space-5);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.app-table-row {
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition);
+}
+
+.app-table-row:last-child { border-bottom: none; }
+
+.app-table-row:hover { background: rgba(255,255,255,0.025); }
+
+.app-table td {
+  padding: var(--space-4) var(--space-5);
+  vertical-align: middle;
+}
+
+.app-table-company {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.app-company-icon {
+  width: 34px;
+  height: 34px;
+  background: var(--bg-card-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.app-company-icon svg {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+}
+
+.app-company-name {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.app-company-loc {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.app-table-title {
+  font-weight: 500;
+  color: var(--text-secondary);
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-table-date {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ── Withdraw button ──────────────────────────────────────── */
+.app-withdraw-btn {
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.app-withdraw-btn:hover {
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+/* ── Card-list variant (alternative/mobile) ───────────────── */
+.app-cards-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition);
+}
+
+.app-card:last-child { border-bottom: none; }
+.app-card:hover { background: rgba(255,255,255,0.025); }
+
+.app-card-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--bg-card-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.app-card-icon svg {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+}
+
+.app-card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.app-card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-card-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.app-card-date {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── Empty state ──────────────────────────────────────────── */
+.applications-empty {
+  text-align: center;
+  padding: 60px var(--space-6);
+}
+
+.applications-empty-icon {
+  width: 52px;
+  height: 52px;
+  background: var(--bg-card-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-4);
+}
+
+.applications-empty h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-1);
+}
+
+.applications-empty p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .applications-page { padding: var(--space-6) var(--space-4); }
+  .app-table th:nth-child(4),
+  .app-table td:nth-child(4) { display: none; }
+}
+
+@media (max-width: 560px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .app-table-wrap { display: none; }
+  .app-cards-list { display: flex; }
+}
+
+@media (min-width: 561px) {
+  .app-cards-list { display: none; }
+}   
+
