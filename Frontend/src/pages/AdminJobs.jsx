@@ -7,19 +7,44 @@ const AdminJobs = () => {
     const navigate = useNavigate();
     const [jobs,    setJobs]    = useState([]);
     const [loading, setLoading] = useState(true);
+    const [page,    setPage]    = useState(0);
+    const [isLast,  setIsLast]  = useState(false);
+    const [total,   setTotal]   = useState(0);
+    const [loadingMore, setLoadingMore] = useState(false);
 
     useEffect(() => {
-        API.get("/jobs")
-            .then(res => setJobs(res.data))
-            .catch(console.error)
-            .finally(() => setLoading(false));
+        fetchJobs(0, true);
     }, []);
+
+    const fetchJobs = async (pageNum, reset = false) => {
+        if (reset) setLoading(true);
+        else setLoadingMore(true);
+
+        try {
+            const res = await API.get(`/jobs?page=${pageNum}&size=20`);
+            const pageData = res.data;
+            const newJobs = reset
+                ? pageData.content
+                : [...jobs, ...pageData.content];
+
+            setJobs(newJobs);
+            setPage(pageData.number);
+            setIsLast(pageData.last);
+            setTotal(pageData.totalElements);
+        } catch (err) {
+            console.error(err);
+        } finally {
+            setLoading(false);
+            setLoadingMore(false);
+        }
+    };
 
     const handleDelete = async (id, title) => {
         if (!window.confirm(`Delete "${title}"? This cannot be undone.`)) return;
         try {
             await API.delete(`/jobs/${id}`);
             setJobs(prev => prev.filter(j => j.id !== id));
+            setTotal(prev => prev - 1);
         } catch (err) {
             alert(err.response?.data?.message || "Delete failed.");
         }
@@ -41,7 +66,7 @@ const AdminJobs = () => {
             <div className="admin-page-header">
                 <div>
                     <h1 className="admin-page-title">Manage Jobs</h1>
-                    <p className="admin-page-sub">{jobs.length} job listing{jobs.length !== 1 ? "s" : ""}</p>
+                    <p className="admin-page-sub">{total} job listing{total !== 1 ? "s" : ""}</p>
                 </div>
                 <button
                     className="admin-btn-primary"
@@ -113,6 +138,19 @@ const AdminJobs = () => {
                                 ))}
                             </tbody>
                         </table>
+
+                        {!isLast && (
+                            <div style={{ textAlign: "center", padding: "24px 0" }}>
+                                <button
+                                    className="admin-btn-primary"
+                                    style={{ margin: "0 auto" }}
+                                    onClick={() => fetchJobs(page + 1, false)}
+                                    disabled={loadingMore}
+                                >
+                                    {loadingMore ? "Loading…" : "Load More Jobs"}
+                                </button>
+                            </div>
+                        )}
                     </div>
                 )}
             </div>

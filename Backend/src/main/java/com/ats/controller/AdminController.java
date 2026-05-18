@@ -7,6 +7,9 @@ import com.ats.service.ApplicationService;
 import jakarta.servlet.http.HttpServletRequest;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -37,11 +40,16 @@ public class AdminController {
     }
 
     @GetMapping("/applications")
-    public ResponseEntity<?> getAllApplications(HttpServletRequest request) {
+    public ResponseEntity<?> getAllApplications(
+            HttpServletRequest request,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
         ResponseEntity<?> forbidden = requireAdmin(request);
         if (forbidden != null) return forbidden;
 
-        return ResponseEntity.ok(applicationRepository.findAll());
+        Page<Application> result = applicationRepository.findAll(
+            PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "id")));
+        return ResponseEntity.ok(result);
     }
 
     

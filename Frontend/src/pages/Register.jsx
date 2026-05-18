@@ -102,19 +102,6 @@ const Register = () => {
                         />
                     </div>
 
-                    <div className="auth-field">
-                        <label className="auth-label">Role</label>
-                        <select
-                            className="auth-input"
-                            name="role"
-                            value={user.role}
-                            onChange={handleChange}
-                        >
-                            <option value="USER">Job Seeker</option>
-                            <option value="ADMIN">Recruiter</option>
-                        </select>
-                    </div>
-
                     <button
                         className="auth-submit-btn"
                         onClick={handleSubmit}

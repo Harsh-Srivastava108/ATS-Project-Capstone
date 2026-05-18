@@ -68,7 +68,8 @@ public class ApplicationController {
         ResponseEntity<?> forbidden = requireUser(request);
         if (forbidden != null) return forbidden;
 
-        applicationService.withdrawApplication(id);
+        Long userId = (Long) request.getAttribute("userId");
+        applicationService.withdrawApplication(id, userId);
         return ResponseEntity.ok(Map.of("message", "Application withdrawn successfully."));
     }
 }

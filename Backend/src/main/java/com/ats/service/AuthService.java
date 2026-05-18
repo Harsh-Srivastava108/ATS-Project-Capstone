@@ -53,7 +53,17 @@ public class AuthService {
          *   $2a$12$eImiTXuWVxfM37uY4JANjQ...
          */
         user.setPassword(passwordEncoder.encode(request.getPassword()));
-        user.setRole(request.getRole());
+
+        /*
+         * FIX 3 — Force role to USER.
+         * Previously: user.setRole(request.getRole()) — anyone could
+         *             register as ADMIN by sending role:"ADMIN".
+         *
+         * Now: role is always USER. To create an ADMIN account, manually
+         *      update the 'role' column in the database:
+         *        UPDATE users SET role = 'ADMIN' WHERE email = '...';
+         */
+        user.setRole("USER");
 
         return userRepository.save(user);
     }

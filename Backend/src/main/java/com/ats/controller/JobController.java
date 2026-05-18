@@ -6,6 +6,9 @@ import com.ats.service.JobService;
 import jakarta.servlet.http.HttpServletRequest;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -34,8 +37,11 @@ public class JobController {
 
     
     @GetMapping
-    public List<Job> getAllJobs() {
-        return jobService.getAllJobs();
+    public Page<Job> getAllJobs(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        return jobService.getAllJobs(
+            PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "id")));
     }
 
     @GetMapping("/{id}")

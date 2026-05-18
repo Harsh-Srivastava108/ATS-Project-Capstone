@@ -15,13 +15,37 @@ const AdminApplications = () => {
     const [applications, setApplications] = useState([]);
     const [loading,      setLoading]      = useState(true);
     const [updating,     setUpdating]     = useState(null); 
+    const [page,         setPage]         = useState(0);
+    const [isLast,       setIsLast]       = useState(false);
+    const [totalElements, setTotalElements] = useState(0);
+    const [loadingMore,  setLoadingMore]  = useState(false);
 
     useEffect(() => {
-        API.get("/admin/applications")
-            .then(res => setApplications(res.data))
-            .catch(console.error)
-            .finally(() => setLoading(false));
+        fetchApplications(0, true);
     }, []);
+
+    const fetchApplications = async (pageNum, reset = false) => {
+        if (reset) setLoading(true);
+        else setLoadingMore(true);
+
+        try {
+            const res = await API.get(`/admin/applications?page=${pageNum}&size=20`);
+            const pageData = res.data;
+            const newApps = reset
+                ? pageData.content
+                : [...applications, ...pageData.content];
+
+            setApplications(newApps);
+            setPage(pageData.number);
+            setIsLast(pageData.last);
+            setTotalElements(pageData.totalElements);
+        } catch (err) {
+            console.error(err);
+        } finally {
+            setLoading(false);
+            setLoadingMore(false);
+        }
+    };
 
     const handleStatusChange = async (appId, newStatus) => {
         setUpdating(appId);
@@ -37,7 +61,7 @@ const AdminApplications = () => {
         }
     };
 
-    const total       = applications.length;
+    const total       = totalElements;
     const pending     = applications.filter(a => a.status === "PENDING").length;
     const shortlisted = applications.filter(a => a.status === "SHORTLISTED").length;
     const rejected    = applications.filter(a => a.status === "REJECTED").length;
@@ -168,6 +192,19 @@ const AdminApplications = () => {
                                 ))}
                             </tbody>
                         </table>
+
+                        {!isLast && (
+                            <div style={{ textAlign: "center", padding: "24px 0" }}>
+                                <button
+                                    className="admin-btn-primary"
+                                    style={{ margin: "0 auto" }}
+                                    onClick={() => fetchApplications(page + 1, false)}
+                                    disabled={loadingMore}
+                                >
+                                    {loadingMore ? "Loading…" : "Load More Applications"}
+                                </button>
+                            </div>
+                        )}
                     </div>
                 )}
             </div>

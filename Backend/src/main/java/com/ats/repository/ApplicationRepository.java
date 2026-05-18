@@ -8,4 +8,6 @@ public interface ApplicationRepository extends JpaRepository<Application, Long> 
     List<Application> findByUserId(Long userId);
 
     boolean existsByUserIdAndJobId(Long userId, Long jobId);
+
+    java.util.Optional<Application> findByIdAndUserId(Long id, Long userId);
 }

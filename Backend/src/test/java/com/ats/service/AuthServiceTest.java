@@ -9,6 +9,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Optional;
 
@@ -67,6 +68,60 @@ class AuthServiceTest {
         verify(userRepository,  times(1)).save(any(User.class));
     }
 
+    /**
+     * Verify that even if the client sends role="ADMIN", the backend
+     * forces the role to "USER" — closing the privilege escalation bug.
+     */
+    @Test
+    void testRegisterForcesUserRole() {
+
+        RegisterRequest request = new RegisterRequest();
+        request.setName("Hacker");
+        request.setEmail("hacker@example.com");
+        request.setPassword("pw123456");
+        request.setRole("ADMIN"); // client tries to escalate
+
+        when(userRepository.findByEmail("hacker@example.com"))
+            .thenReturn(Optional.empty());
+        when(passwordEncoder.encode(anyString()))
+            .thenReturn("$2a$12$hashed");
+
+        // Capture the user that gets saved
+        when(userRepository.save(any(User.class))).thenAnswer(invocation -> {
+            User u = invocation.getArgument(0);
+            u.setId(2L);
+            return u;
+        });
+
+        User result = authService.register(request);
+
+        assertEquals("USER", result.getRole(),
+            "Role must always be USER regardless of client input");
+    }
+
+    /**
+     * Duplicate email should throw a 409 CONFLICT.
+     */
+    @Test
+    void testRegisterDuplicateEmailThrows409() {
+
+        RegisterRequest request = new RegisterRequest();
+        request.setName("Dup User");
+        request.setEmail("existing@example.com");
+        request.setPassword("pw123456");
+        request.setRole("USER");
+
+        when(userRepository.findByEmail("existing@example.com"))
+            .thenReturn(Optional.of(new User())); // email already exists
+
+        ResponseStatusException ex = assertThrows(
+            ResponseStatusException.class,
+            () -> authService.register(request)
+        );
+
+        assertEquals(409, ex.getStatusCode().value());
+    }
+
     @Test
     void testLoginSuccess() {
 
@@ -106,5 +161,16 @@ class AuthServiceTest {
         User result = authService.login("jane@example.com", "wrongpassword");
 
         assertNull(result, "Login should return null for wrong password");
+    }
+
+    @Test
+    void testLoginUserNotFound() {
+
+        when(userRepository.findByEmail("nobody@example.com"))
+            .thenReturn(Optional.empty());
+
+        User result = authService.login("nobody@example.com", "any");
+
+        assertNull(result, "Login should return null for non-existent user");
     }
 }

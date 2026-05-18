@@ -8,15 +8,19 @@ const AdminDashboard = () => {
     const [jobs,         setJobs]         = useState([]);
     const [applications, setApplications] = useState([]);
     const [loading,      setLoading]      = useState(true);
+    const [jobTotal,     setJobTotal]     = useState(0);
+    const [appTotal,     setAppTotal]     = useState(0);
 
     useEffect(() => {
         Promise.all([
-            API.get("/jobs"),
-            API.get("/admin/applications")
+            API.get("/jobs?page=0&size=100"),
+            API.get("/admin/applications?page=0&size=100")
         ])
         .then(([jobsRes, appsRes]) => {
-            setJobs(jobsRes.data);
-            setApplications(appsRes.data);
+            setJobs(jobsRes.data.content);
+            setJobTotal(jobsRes.data.totalElements);
+            setApplications(appsRes.data.content);
+            setAppTotal(appsRes.data.totalElements);
         })
         .catch(console.error)
         .finally(() => setLoading(false));
@@ -60,7 +64,7 @@ const AdminDashboard = () => {
                     </div>
                     <div>
                         <p className="admin-stat-label">Total Jobs</p>
-                        <p className="admin-stat-value">{loading ? "—" : jobs.length}</p>
+                        <p className="admin-stat-value">{loading ? "—" : jobTotal}</p>
                     </div>
                 </div>
 
@@ -75,7 +79,7 @@ const AdminDashboard = () => {
                     </div>
                     <div>
                         <p className="admin-stat-label">Total Applications</p>
-                        <p className="admin-stat-value">{loading ? "—" : applications.length}</p>
+                        <p className="admin-stat-value">{loading ? "—" : appTotal}</p>
                     </div>
                 </div>
 
